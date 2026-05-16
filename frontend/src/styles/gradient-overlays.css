@@ -1,0 +1,469 @@
+/* Advanced Gradient Overlays and Effects */
+
+/* Base gradient animations */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradient-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradient-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes gradient-wave {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes gradient-mesh {
+  0% {
+    background-position: 0% 0%;
+  }
+  10% {
+    background-position: 20% 10%;
+  }
+  20% {
+    background-position: 40% 20%;
+  }
+  30% {
+    background-position: 60% 30%;
+  }
+  40% {
+    background-position: 80% 40%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  60% {
+    background-position: 80% 60%;
+  }
+  70% {
+    background-position: 60% 70%;
+  }
+  80% {
+    background-position: 40% 80%;
+  }
+  90% {
+    background-position: 20% 90%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+/* Gradient overlay classes */
+.gradient-overlay-basic {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.gradient-overlay-neon {
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+  background-size: 300% 300%;
+  animation: gradient-wave 10s linear infinite;
+}
+
+.gradient-overlay-sunset {
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48c9b0, #ff6b6b);
+  background-size: 400% 400%;
+  animation: gradient-shift 12s ease infinite;
+}
+
+.gradient-overlay-ocean {
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+  background-size: 300% 300%;
+  animation: gradient-wave 15s ease infinite;
+}
+
+.gradient-overlay-aurora {
+  background: linear-gradient(45deg, #00c9ff, #92fe9d, #fc466b, #3f5efb);
+  background-size: 400% 400%;
+  animation: gradient-mesh 20s linear infinite;
+}
+
+.gradient-overlay-cosmic {
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+  background-size: 600% 600%;
+  animation: gradient-mesh 25s linear infinite;
+}
+
+.gradient-overlay-fire {
+  background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #ff0000);
+  background-size: 200% 200%;
+  animation: gradient-shift 3s linear infinite;
+}
+
+.gradient-overlay-ice {
+  background: linear-gradient(135deg, #e0f7fa, #80deea, #4dd0e1, #00bcd4);
+  background-size: 300% 300%;
+  animation: gradient-wave 8s ease infinite;
+}
+
+.gradient-overlay-forest {
+  background: linear-gradient(135deg, #134e5e, #71b280, #134e5e, #71b280);
+  background-size: 200% 200%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+.gradient-overlay-galaxy {
+  background: radial-gradient(ellipse at center, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+  background-size: 200% 200%;
+  animation: gradient-pulse 5s ease infinite;
+}
+
+/* Advanced gradient combinations */
+.gradient-overlay-rainbow {
+  background: conic-gradient(from 0deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000);
+  animation: gradient-rotate 10s linear infinite;
+}
+
+.gradient-overlay-holographic {
+  background: linear-gradient(45deg, 
+    #ff0080, #ff8c00, #ffd700, #00ff00, #00ffff, #0080ff, #8000ff, #ff0080);
+  background-size: 400% 400%;
+  animation: gradient-mesh 15s linear infinite;
+}
+
+.gradient-overlay-plasma {
+  background: radial-gradient(circle at 20% 80%, #ff006e 0%, #8338ec 25%, #3a86ff 50%, #06ffa5 75%, #ffbe0b 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.gradient-overlay-ethereal {
+  background: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.1) 0%, 
+    rgba(118, 75, 162, 0.1) 25%, 
+    rgba(240, 147, 251, 0.1) 50%, 
+    rgba(245, 87, 108, 0.1) 75%, 
+    rgba(102, 126, 234, 0.1) 100%);
+  background-size: 300% 300%;
+  animation: gradient-wave 12s ease infinite;
+}
+
+/* Text gradient effects */
+.gradient-text-basic {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-neon {
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.gradient-text-rainbow {
+  background: conic-gradient(from 0deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3, #ff0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-rotate 5s linear infinite;
+}
+
+.gradient-text-fire {
+  background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradient-shift 2s ease infinite;
+}
+
+/* Border gradient effects */
+.gradient-border-basic {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+}
+
+.gradient-border-basic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.gradient-border-animated {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+}
+
+.gradient-border-animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(45deg, #ff0080, #ff8c00, #ffd700, #00ff00, #00ffff, #0080ff, #8000ff, #ff0080);
+  background-size: 200% 200%;
+  animation: gradient-shift 3s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Gradient masks and filters */
+.gradient-mask-circle {
+  mask-image: radial-gradient(circle, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+}
+
+.gradient-mask-ellipse {
+  mask-image: radial-gradient(ellipse, black 40%, transparent 60%);
+  -webkit-mask-image: radial-gradient(ellipse, black 40%, transparent 60%);
+}
+
+.gradient-mask-triangle {
+  mask-image: polygon(50% 0%, 0% 100%, 100% 100%);
+  -webkit-mask-image: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.gradient-mask-hexagon {
+  mask-image: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  -webkit-mask-image: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+/* Gradient blend modes */
+.gradient-blend-multiply {
+  mix-blend-mode: multiply;
+}
+
+.gradient-blend-screen {
+  mix-blend-mode: screen;
+}
+
+.gradient-blend-overlay {
+  mix-blend-mode: overlay;
+}
+
+.gradient-blend-soft-light {
+  mix-blend-mode: soft-light;
+}
+
+.gradient-blend-hard-light {
+  mix-blend-mode: hard-light;
+}
+
+.gradient-blend-color-dodge {
+  mix-blend-mode: color-dodge;
+}
+
+.gradient-blend-color-burn {
+  mix-blend-mode: color-burn;
+}
+
+/* Gradient filters */
+.gradient-filter-blur {
+  filter: blur(2px);
+}
+
+.gradient-filter-brightness {
+  filter: brightness(1.2);
+}
+
+.gradient-filter-contrast {
+  filter: contrast(1.2);
+}
+
+.gradient-filter-saturate {
+  filter: saturate(1.5);
+}
+
+.gradient-filter-hue-rotate {
+  filter: hue-rotate(90deg);
+}
+
+/* Gradient patterns */
+.gradient-pattern-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    #667eea,
+    #667eea 10px,
+    #764ba2 10px,
+    #764ba2 20px
+  );
+}
+
+.gradient-pattern-dots {
+  background: radial-gradient(circle, #667eea 10%, transparent 10%),
+              radial-gradient(circle, #764ba2 10%, transparent 10%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.gradient-pattern-grid {
+  background: linear-gradient(#667eea 2px, transparent 2px),
+              linear-gradient(90deg, #764ba2 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+.gradient-pattern-checkerboard {
+  background: conic-gradient(from 45deg, #667eea 0deg 90deg, #764ba2 90deg 180deg);
+  background-size: 20px 20px;
+}
+
+/* Responsive gradient adjustments */
+@media (max-width: 768px) {
+  .gradient-overlay-basic,
+  .gradient-overlay-neon,
+  .gradient-overlay-sunset,
+  .gradient-overlay-ocean,
+  .gradient-overlay-aurora,
+  .gradient-overlay-cosmic,
+  .gradient-overlay-fire,
+  .gradient-overlay-ice,
+  .gradient-overlay-forest,
+  .gradient-overlay-galaxy {
+    background-size: 150% 150%;
+  }
+  
+  .gradient-text-basic,
+  .gradient-text-neon,
+  .gradient-text-rainbow,
+  .gradient-text-fire {
+    background-size: 150% 150%;
+  }
+}
+
+/* Performance optimizations */
+.gradient-gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+.gradient-will-change-transform {
+  will-change: transform;
+}
+
+.gradient-will-change-opacity {
+  will-change: opacity;
+}
+
+/* Accessibility - respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .gradient-overlay-basic,
+  .gradient-overlay-neon,
+  .gradient-overlay-sunset,
+  .gradient-overlay-ocean,
+  .gradient-overlay-aurora,
+  .gradient-overlay-cosmic,
+  .gradient-overlay-fire,
+  .gradient-overlay-ice,
+  .gradient-overlay-forest,
+  .gradient-overlay-galaxy,
+  .gradient-text-neon,
+  .gradient-text-rainbow,
+  .gradient-text-fire,
+  .gradient-border-animated {
+    animation: none;
+  }
+}
+
+/* Dark mode variants */
+.dark .gradient-overlay-basic {
+  background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.dark .gradient-overlay-neon {
+  background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+  background-size: 300% 300%;
+  animation: gradient-wave 10s linear infinite;
+  opacity: 0.8;
+}
+
+.dark .gradient-overlay-sunset {
+  background: linear-gradient(45deg, #dc2626, #ea580c, #059669, #dc2626);
+  background-size: 400% 400%;
+  animation: gradient-shift 12s ease infinite;
+  opacity: 0.9;
+}
+
+/* Custom properties for dynamic gradients */
+:root {
+  --gradient-primary: #667eea;
+  --gradient-secondary: #764ba2;
+  --gradient-accent: #f093fb;
+  --gradient-speed: 8s;
+  --gradient-size: 200%;
+}
+
+.gradient-custom {
+  background: linear-gradient(135deg, var(--gradient-primary), var(--gradient-secondary));
+  background-size: var(--gradient-size);
+  animation: gradient-shift var(--gradient-speed) ease infinite;
+}
+
+/* Utility classes */
+.gradient-opacity-10 { opacity: 0.1; }
+.gradient-opacity-20 { opacity: 0.2; }
+.gradient-opacity-30 { opacity: 0.3; }
+.gradient-opacity-40 { opacity: 0.4; }
+.gradient-opacity-50 { opacity: 0.5; }
+.gradient-opacity-60 { opacity: 0.6; }
+.gradient-opacity-70 { opacity: 0.7; }
+.gradient-opacity-80 { opacity: 0.8; }
+.gradient-opacity-90 { opacity: 0.9; }
+
+.gradient-speed-slow { animation-duration: 15s; }
+.gradient-speed-normal { animation-duration: 8s; }
+.gradient-speed-fast { animation-duration: 3s; }
+.gradient-speed-ultra-fast { animation-duration: 1s; }

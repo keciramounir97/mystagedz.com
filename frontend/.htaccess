@@ -1,0 +1,21 @@
+Options -Indexes -MultiViews
+
+DirectoryIndex index.html
+
+<IfModule mod_mime.c>
+    AddType application/javascript .js .mjs
+    AddType text/css .css
+    AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve real files and folders first
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # React Router SPA fallback
+    RewriteRule ^ index.html [L]
+</IfModule>

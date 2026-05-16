@@ -1,0 +1,29 @@
+{
+  "app_env": "production",
+  "app_root": "/home/cqsbyktk/backend",
+  "app_start_command": "node server.js",
+  "nodejs_bin": "/usr/bin/node",
+  "startup_file": "server.js",
+  "log_file": "logs/passenger.log",
+  "error_log_file": "logs/passenger-error.log",
+  "environment_variables": {
+    "NODE_ENV": "production"
+  },
+  "processes": {
+    "app_type": "node",
+    "max_pool_size": 6,
+    "min_instances": 1,
+    "max_instances": 3,
+    "max_preloader_idle_time": 300,
+    "max_request_queue_size": 100,
+    "max_request_time": 300,
+    "memory_limit": 512,
+    "spawning_method": "direct"
+  },
+  "nginx": {
+    "gzip": "on",
+    "gzip_types": "text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript",
+    "buffer_size": "4k",
+    "buffers": "8 4k"
+  }
+}

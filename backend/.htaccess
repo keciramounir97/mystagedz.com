@@ -1,0 +1,3 @@
+PassengerEnabled On
+PassengerStartupFile server.js
+PassengerAppType node

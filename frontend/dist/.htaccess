@@ -1,0 +1,91 @@
+# =============================================================================
+# MYSTAGEDZ - FINAL PRODUCTION .htaccess (React / Vite SPA Frontend)
+# =============================================================================
+
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteBase /
+
+# -----------------------------------------------------------------------------
+# 1. HTTPS + non-www canonical
+# -----------------------------------------------------------------------------
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://mystagedz.com%{REQUEST_URI} [L,R=301]
+
+# Force non-www
+RewriteCond %{HTTP_HOST} ^www\.mystagedz\.com$ [NC]
+RewriteRule ^ https://mystagedz.com%{REQUEST_URI} [L,R=301]
+
+# -----------------------------------------------------------------------------
+# 2. Correct MIME types for Vite assets (MUST BE FIRST)
+# -----------------------------------------------------------------------------
+
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType image/x-icon .ico
+  AddType image/svg+xml .svg
+  AddType application/json .json
+</IfModule>
+
+# Force correct MIME types for JavaScript modules
+<IfModule mod_headers.c>
+  <FilesMatch "\.js$">
+    Header set Content-Type "application/javascript; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "\.mjs$">
+    Header set Content-Type "application/javascript; charset=utf-8"
+  </FilesMatch>
+  <FilesMatch "\.css$">
+    Header set Content-Type "text/css; charset=utf-8"
+  </FilesMatch>
+</IfModule>
+
+# -----------------------------------------------------------------------------
+# 3. Serve static files FIRST (CRITICAL - must come before API redirects)
+# -----------------------------------------------------------------------------
+
+RewriteCond %{REQUEST_URI} \.(js|mjs|css|png|jpg|jpeg|gif|ico|svg|json|woff|woff2|ttf|eot)$ [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# -----------------------------------------------------------------------------
+# 4. Redirect frontend API requests to backend subdomain
+# -----------------------------------------------------------------------------
+
+RewriteRule ^api/health/?$ https://backend.mystagedz.com/health [R=307,L,QSA,NE]
+
+RewriteRule ^api/?(.*)$ https://backend.mystagedz.com/api/$1 [R=307,L,QSA,NE]
+
+RewriteRule ^socket\.io/?(.*)$ https://backend.mystagedz.com/socket.io/$1 [R=307,L,QSA,NE]
+
+# -----------------------------------------------------------------------------
+# 5. Serve real files and directories immediately
+# -----------------------------------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# -----------------------------------------------------------------------------
+# 5. SPA fallback for React Router
+#    Anything that is not a real file/dir goes to index.html
+# -----------------------------------------------------------------------------
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+
+# -----------------------------------------------------------------------------
+# 6. Security headers
+# -----------------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

@@ -1,0 +1,3 @@
+2026-05-16T20:44:34.765Z [error] EmailService: Failed to initialize email service: Invalid login: 535 Incorrect authentication data
+2026-05-16T20:44:42.567Z [error] EmailService: Failed to initialize email service: Invalid login: 535 Incorrect authentication data
+2026-05-16T20:47:23.415Z [error] EmailService: Failed to initialize email service: Invalid login: 535 Incorrect authentication data

@@ -1,0 +1,21 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#0ea5e9" />
+  
+  <!-- Inner circle -->
+  <circle cx="100" cy="100" r="85" fill="#0284c7" />
+  
+  <!-- Graduation cap -->
+  <path d="M50 80 L100 60 L150 80 L100 100 L50 80Z" fill="#fbbf24" />
+  <rect x="50" y="80" width="50" height="30" fill="#f59e0b" transform="rotate(-15 100 95)" />
+  <circle cx="100" cy="95" r="4" fill="#fbbf24" />
+  
+  <!-- Book pages -->
+  <path d="M60 110 L100 90 L140 110 L100 130 L60 110Z" fill="#ffffff" />
+  <path d="M62 108 L100 88 L138 108 L100 128 L62 108Z" fill="#e0f2fe" />
+  <path d="M65 106 L100 86 L135 106 L100 126 L65 106Z" fill="#ffffff" />
+  
+  <!-- Text -->
+  <text x="100" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="#ffffff">MyStage</text>
+  <text x="100" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="18" fill="#fbbf24">DZ</text>
+</svg>
