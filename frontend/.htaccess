@@ -1,21 +1,65 @@
-Options -Indexes -MultiViews
+# =============================================================================
+# MYSTAGEDZ - FINAL PRODUCTION .htaccess
+# React / Vite SPA Frontend
+# =============================================================================
 
 DirectoryIndex index.html
+
+RewriteEngine On
+
+# -----------------------------------------------------------------------------
+# 1. HTTPS + non-www canonical
+# -----------------------------------------------------------------------------
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://mystagedz.com%{REQUEST_URI} [L,R=301]
+
+# Force non-www
+RewriteCond %{HTTP_HOST} ^www\.mystagedz\.com$ [NC]
+RewriteRule ^ https://mystagedz.com%{REQUEST_URI} [L,R=301]
+
+# -----------------------------------------------------------------------------
+# 2. MIME types
+# -----------------------------------------------------------------------------
 
 <IfModule mod_mime.c>
     AddType application/javascript .js .mjs
     AddType text/css .css
+    AddType application/json .json
     AddType image/svg+xml .svg
+    AddType image/x-icon .ico
 </IfModule>
 
-<IfModule mod_rewrite.c>
-    RewriteEngine On
+# -----------------------------------------------------------------------------
+# 3. Serve existing static files directly
+# -----------------------------------------------------------------------------
 
-    # Serve real files and folders first
-    RewriteCond %{REQUEST_FILENAME} -f [OR]
-    RewriteCond %{REQUEST_FILENAME} -d
-    RewriteRule ^ - [L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
 
-    # React Router SPA fallback
-    RewriteRule ^ index.html [L]
+# -----------------------------------------------------------------------------
+# 4. Redirect API requests to backend subdomain
+# -----------------------------------------------------------------------------
+
+RewriteRule ^api/(.*)$ https://backend.mystagedz.com/api/$1 [R=307,L,QSA]
+
+RewriteRule ^socket\.io/(.*)$ https://backend.mystagedz.com/socket.io/$1 [R=307,L,QSA]
+
+# -----------------------------------------------------------------------------
+# 5. React SPA fallback
+# -----------------------------------------------------------------------------
+
+RewriteRule ^ index.html [L]
+
+# -----------------------------------------------------------------------------
+# 6. Security headers
+# -----------------------------------------------------------------------------
+
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 </IfModule>
